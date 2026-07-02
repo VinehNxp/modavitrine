@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Painel da loja | ModaVitrine</title>
+    <meta name="description" content="Painel demonstrativo para gerenciar o catálogo, carrossel, promoções e informações da ModaVitrine.">
+    <meta name="theme-color" content="#FAF7F2">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d1d1f'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='serif' font-size='31' fill='white'%3EMV%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+  </head>
+  <body class="admin-body" data-page="admin">
+    <a class="skip-link" href="#admin-main">Pular para o conteúdo</a>
+
+    <section class="admin-login" data-admin-login>
+      <div class="login-visual" aria-hidden="true">
+        <img src="assets/banners/hero-colecao.png" alt="">
+        <div class="login-visual-copy">
+          <span class="brand">ModaVitrine</span>
+          <p>Sua coleção online pronta para vender.</p>
+        </div>
+      </div>
+      <div class="login-panel">
+        <a class="login-back" href="index.html">← Voltar à loja</a>
+        <form class="login-form" data-login-form>
+          <span class="section-label">Área da loja</span>
+          <h1>Acesse o painel</h1>
+          <p>Gerencie o catálogo e as informações exibidas na vitrine.</p>
+          <div class="admin-field">
+            <label for="admin-password">Senha demonstrativa</label>
+            <input id="admin-password" name="password" type="password" autocomplete="current-password" required placeholder="Digite a senha">
+          </div>
+          <p class="login-error" data-login-error role="alert" hidden>Senha incorreta. Tente novamente.</p>
+          <button class="button button--primary button--full" type="submit">Entrar no painel</button>
+          <div class="demo-note">
+            <strong>Ambiente demonstrativo</strong>
+            <span>Os dados ficam apenas neste navegador. Esta tela não substitui autenticação real.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="admin-app" data-admin-app hidden>
+      <aside class="admin-sidebar" data-admin-sidebar>
+        <div class="admin-brand">
+          <a class="brand" href="index.html" data-admin-store-name>ModaVitrine</a>
+          <span>Painel da loja</span>
+        </div>
+        <nav class="admin-nav" aria-label="Seções do painel">
+          <button type="button" data-admin-tab="overview" class="is-active"><span>01</span>Visão geral</button>
+          <button type="button" data-admin-tab="store"><span>02</span>Loja</button>
+          <button type="button" data-admin-tab="products"><span>03</span>Produtos</button>
+          <button type="button" data-admin-tab="categories"><span>04</span>Categorias</button>
+          <button type="button" data-admin-tab="carousel"><span>05</span>Carrossel</button>
+          <button type="button" data-admin-tab="promotions"><span>06</span>Promoções</button>
+          <button type="button" data-admin-tab="testimonials"><span>07</span>Depoimentos</button>
+          <button type="button" data-admin-tab="settings"><span>08</span>Configurações</button>
+        </nav>
+        <div class="admin-sidebar-footer">
+          <a href="index.html" target="_blank">Ver loja ↗</a>
+          <button type="button" data-admin-action="logout">Sair do painel</button>
+        </div>
+      </aside>
+
+      <header class="admin-topbar admin-mobile-header">
+        <button class="admin-menu-button" type="button" data-admin-action="toggle-sidebar" aria-label="Abrir menu do painel" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <a class="brand admin-topbar-brand" href="index.html" data-admin-store-name>ModaVitrine</a>
+        <div class="admin-topbar-context">
+          <span>Administração</span>
+          <strong data-admin-current-section>Visão geral</strong>
+        </div>
+        <div class="admin-profile" aria-label="Administrador da loja">
+          <span class="admin-avatar">MV</span>
+          <div>
+            <strong>Administrador</strong>
+            <span data-admin-store-name>ModaVitrine</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="admin-main" id="admin-main">
+        <div data-admin-content></div>
+      </main>
+    </div>
+
+    <div class="admin-modal-backdrop" data-admin-modal-backdrop hidden></div>
+    <section class="admin-modal" data-admin-modal role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="admin-modal-title"></section>
+    <div class="toast-region admin-toast-region" aria-live="polite"></div>
+
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>
